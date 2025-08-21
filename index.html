@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Students Help Website </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: #f4f7f6;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            width: 200px;
+            background-color: #1b2a49;
+            padding: 20px;
+            height: 100vh;
+            transition: width 0.3s;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .navbar.collapsed {
+            width: 60px;
+        }
+
+        .navbar a {
+            color: #d3d3d3;
+            padding: 15px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            opacity: 1;
+            justify-content: space-evenly;
+        }
+
+        .navbar.collapsed a .label {
+            display: none;
+        }
+
+        .navbar a:hover {
+            background-color: #34495e;
+        }
+
+        .menu-button {
+            background-color: #5067a9;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 18px;
+        }
+
+        .content {
+            margin-left: 220px;
+            padding: 20px;
+            flex-grow: 1;
+            background-color: #f7f9fc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            color: #1b2a49;
+        }
+
+        .section {
+            margin: 40px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(100px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            width: 90%;
+            cursor: pointer;
+        }
+
+        #introduction {
+            background-color: #eaf7fd;
+        }
+
+        #syllabus {
+            background-color: #fdf3e6;
+        }
+
+        #library {
+            background-color: #e8f8e9;
+        }
+
+        #about-us {
+            background-color: #f0e1ff;
+        }
+
+        #more-info {
+            background-color: #fff6e1;
+        }
+
+        .section.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section img {
+            width: 30%;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            margin-right: 20px;
+        }
+
+        .section img:hover {
+            transform: scale(1.05);
+        }
+
+        .section-content {
+            width: 65%;
+        }
+
+        .section-content h2 {
+            color: #1b2a49;
+            font-size: 2em;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .section-content h2:hover {
+            color: #2980b9;
+        }
+
+        .section-content p {
+            font-size: 1.1em;
+            color: #4a4a4a;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .video-link {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .video-link img {
+            width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .video-link img:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #2F4F4F;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: auto;
+            position: relative;
+        }
+
+        footer .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        footer .social-icons a:hover {
+            transform: scale(1.2);
+            color: #3498db;
+        }
+
+        footer .contact-info {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        footer .newsletter {
+            margin-top: 20px;
+        }
+
+        footer .newsletter input {
+            padding: 10px;
+            font-size: 14px;
+            border: none;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        footer .newsletter button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        footer {
+            animation: slide-up 1s ease-in-out;
+        }
+
+        @keyframes slide-up {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar" id="navbar">
+        <button class="menu-button" id="menuButton">☰</button>
+        <a href="index.html"><i class="fas fa-home icon"></i><span class="label">Home</span></a>
+        <a href="introduction.html"><i class="fas fa-info-circle icon"></i><span class="label">Introduction</span></a>
+        <a href="syllabus.html"><i class="fas fa-book icon"></i><span class="label">Syllabus</span></a>
+        <a href="library.html"><i class="fas fa-book-open icon"></i><span class="label">Library</span></a>
+        <a href="about-us.html"><i class="fas fa-users icon"></i><span class="label">About Us</span></a>
+    </div>
+
+    <div class="content" id="home">
+        <h1>Welcome to Our Educational Project</h1>
+        <p>This project aims to enhance student learning through accessible resources and technology insights.</p>
+
+        <!-- Adjusted Image Sections -->
+        <div class="section" id="introduction">
+            <img src="introduction.png" alt="Introduction">
+            <div class="section-content">
+                <h2>Introduction</h2>
+                <p>This project addresses the challenge of understanding various technologies and their applications. It serves as an introductory guide for students to explore new fields.</p>
+                <div class="video-link">
+                    <a href="https://youtu.be/vQPgEm9jAJI?si=PkEa_a9QQlqkIciw" target="_blank">
+                        <img src="https://img.youtube.com/vi/Zn5TfqChnTo/0.jpg" alt="Introduction Video Thumbnail">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="syllabus">
+            <img src="syllabus.png" alt="Syllabus">
+            <div class="section-content">
+                <h2>Syllabus</h2>
+                <p>Download the syllabus to get detailed insights into the curriculum, including key topics and assessments.</p>
+                <div class="video-link">
+                    <a href="https://youtu.be/Js1iI02Ocrw?si=uI-VVv9ZDQ25DaIH" target="_blank">
+                        <img src="https://img.youtube.com/vi/t3m1vCMK8e8/0.jpg" alt="Syllabus Video Thumbnail">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="library">
+            <img src="LIBRARY.jpg" alt="Library">
+            <div class="section-content">
+                <h2>Library</h2>
+                <p>Access a wide range of digital resources, including books, research papers, and online tools to aid your learning process.</p>
+                <div class="video-link">
+                    <a href="https://youtu.be/a0pj1DpR8vM?si=cocdk7oDsArJ8jAY" target="_blank">
+                        <img src="https://img.youtube.com/vi/Zn5TfqChnTo/0.jpg" alt="Library Video Thumbnail">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="about-us">
+            <img src="about-us.png" alt="About Us">
+            <div class="section-content">
+                <h2>About Us</h2>
+                <p>Learn more about our mission and the dedicated team behind this project, aiming to bridge the gap in technological education.</p>
+                <div class="video-link">
+                    <a href="https://youtu.be/JB601BAG9LE?si=ipqN7sw7hhKYpJ8e" target="_blank">
+                        <img src="https://img.youtube.com/vi/Zn5TfqChnTo/0.jpg" alt="About Us Video Thumbnail">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Student Help Website</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <div class="contact-info">
+            <p>Email: contact@studentshelpwebsite.com | Phone: (123) 456-7890</p>
+        </div>
+        <div class="newsletter">
+            <input type="email" placeholder="Enter your email for updates">
+            <button>Subscribe</button>
+        </div>
+    </footer>
+
+    <script>
+        const sections = document.querySelectorAll('.section');
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, {
+            threshold: 0.3
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        const navbar = document.getElementById('navbar');
+        const menuButton = document.getElementById('menuButton');
+
+        menuButton.addEventListener('click', () => {
+            navbar.classList.toggle('collapsed');
+        });
+    </script>
+</body>
+</html>
